@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <title>Frontend Mentor | Bento grid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      
+        --Purple-100: hsl(254, 88%, 90%);
+        --Purple-500: hsl(256, 67%, 59%);
+        --Yellow-100: hsl(31, 66%, 93%);
+        --Yellow-500: hsl(39, 100%, 71%);
+        --White: hsl(0, 0%, 100%);
+        --Black: hsl(0, 0%, 7%);
+    }
+
+
+
+    body {
+      min-height: 100vh;
+      max-width: 100%;
+      font-family: "DM Sans", sans-serif;
+     
+    }
+
+    .grid-container {
+      position: relative;
+      width: 70rem;
+      min-height: 15rem;
+      margin-top: 5rem;
+      margin-inline: auto;
+      background-color: var(--Purple-100);
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(4, 24%);
+    }
+    
+
+    .grid-card {
+      padding-inline: 1rem;
+      padding-block: 2rem;
+      border-radius: 6px;
+  
+    }
+
+    .grid-card > p {
+      font-size: 18px;
+      margin-bottom: 1rem;
+    }
+
+    .grid-container > :nth-child(1) {
+      background-color: var(--Yellow-100);
+      grid-row: span ;
+    }
+
+    .grid-container > :nth-child(1) > img {
+     max-width: 80%;
+     margin-block: 2rem;
+     margin-inline: auto;
+    }
+    
+    .grid-container > :nth-child(1) > h2 > span {
+      color: var(--Purple-500);
+    }
+
+
+    .grid-container > :nth-child(2) {
+      background-color: var(--Purple-500);
+      grid-column: span 2;
+      place-self: start;
+      text-align: center;
+    }
+
+    .grid-container > :nth-child(2) > h2 {
+      color: var(--White);
+      font-size: clamp(2rem, 3rem, 4rem);
+      line-height: 1;
+    
+    }
+
+     .grid-container > :nth-child(2) > h2 > span {
+      color: var(--Yellow-500);
+     }
+
+    
+
+    .grid-container > :nth-child(2) > img {
+     max-width: 40%;
+     margin-top: 1rem;
+     margin-inline: auto;
+    }
+
+      .grid-container > :nth-child(2) > p {
+        color: var(--Yellow-100);
+        margin-bottom: 3rem;
+      }
+
+
+
+    .grid-container > :nth-child(3) {
+      background-color: var(--Yellow-100);
+      grid-row: span 2;
+    }
+
+      .grid-container > :nth-child(3) > img {
+     max-width: 100%;
+     min-height: 60%;
+     position: relative;
+     left: .8rem;
+     margin-block: 1rem;
+     margin-inline: auto;
+    }
+
+      .grid-container > :nth-child(4)  {
+      background-color: var(--Yellow-500);
+      grid-column: 1;
+      grid-row: span 2;
+   
+    }
+
+     .grid-container > :nth-child(4) > h2 {
+      font-size: 2rem;
+      line-height: 1;
+     }
+
+        .grid-container > :nth-child(4) > img {
+          max-width: 100%;
+          display: block;
+          margin-block: 2rem;
+          margin-inline: auto;
+        }
+
+     .grid-container > :nth-child(5)  {
+          background-color: var(--White); 
+          overflow: hidden;
+    }
+
+     .grid-container > :nth-child(5) > * {
+      margin-top: 1rem;
+     }
+
+       .grid-container > :nth-child(5) > img {
+        max-width: 145%;
+        display: block;
+       
+       }
+    .grid-container > :nth-child(6) {
+      background-color: var(--Yellow-500);
+    }
+
+     .grid-container > :nth-child(6) > img {
+      display: block;
+      max-width: 100%;
+      margin-inline: auto;
+      position: relative;
+      top: 2rem;
+  
+     
+     }
+
+    .grid-container > :nth-child(7) {
+      background-color: var(--White);
+    }
+
+     .grid-container > :nth-child(7) > p {
+      margin-block: 1rem;
+     }
+
+      .grid-container > :nth-child(7) > img {
+        max-width: 100%;
+        display: block;
+       }
+
+        .grid-container > :nth-child(7) > h2 {
+          font-size: 2rem;
+        }
+
+    .grid-container > :nth-child(8) {
+        background-color: var(--Purple-500);
+        grid-column: span 2;
+        display: flex;
+        justify-content: space-between;
+        color: var(--White);
+    }
+
+    .grid-container > :nth-child(8) > h2 {
+      font-size: 2rem;
+      line-height: 1;
+      margin-block: 4rem;
+    }
+
+    .grid-container > :nth-child(8) > img {
+      display: block;
+      max-width: 50%;
+      margin-inline: auto;
+    }
+
+    img {
+      display: block;
+      max-width: 50%; 
+    }
+
+    @media screen and (max-width: 375px)  {
+      .grid-container {
+        display: flex;
+        flex-flow: column wrap;
+        max-width: 90%; 
+        margin-inline: auto;
+        margin-top: 1rem;
+
+      }
+
+      .grid-card {
+        padding-block: 1rem;
+      }
+
+      .grid-container > :nth-child(1) {
+        order: 7;
+      }
+      .grid-container > :nth-child(2) {
+        order: 1;
+      }
+
+        .grid-container > :nth-child(6) > img {
+          position: static;
+          margin-top: 1rem;
+        }
+
+
+      .grid-container > :nth-child(3) {
+        order: 4;
+      }
+      
+      .grid-container > :nth-child(4) {
+        order: 8;
+      }
+
+      
+      .grid-container > :nth-child(5) {
+        order: 2;
+      }
+      .grid-container > :nth-child(6) {
+        order: 3;
+      }
+      .grid-container > :nth-child(7) {
+        order: 6;
+      }
+      .grid-container > :nth-child(8) {
+        order: 5;
+      }
+     
+
+  
+
+      .grid-card > p {
+        text-align: center;
+      }
+
+      .grid-container > :nth-child(3) > img {
+        position: static;
+
+      }
+
+        .grid-container > :nth-child(7) > h2 {
+          font-size: 3rem;
+        }
+
+
+
+      .grid-container > :nth-child(8) {
+        flex-direction: column;
+      }
+
+      
+      .grid-container > :nth-child(8) > h2 {
+        margin-block: 1rem;
+        text-align: center;
+      }
+
+      .only-desktop {
+        display: none;
+      }
+
+
+
+
+    }
+
+
+
+  </style>
+</head>
+<body>
+  <div class="grid-container">
+
+    <div class="grid-card one">
+      <h2>Create and Schedule content<span class="only-desktop"><br></span>
+         <span>quicker</span></h2>
+      <img src="images/illustration-create-post.webp" alt="create-post">
+    </div>
+
+    <div class="grid-card two">
+      <h2>Social Media <span>10x </span>Faster With AI </h2>
+      <img src="images/illustration-five-stars.webp" alt="five-stars">
+      <p>Over 4,000 5-star review</p>
+    </div>
+
+    <div class="grid-card three">
+      <h2>Schedule to <span class="only-desktop"><br></span> social media</h2>
+      <img src="images/illustration-schedule-posts.webp" alt="five-stars">
+      <p>Optimize post timings to publish 
+        content at the perfect time for your audience </p>
+    </div>
+
+    <div class="grid-card four">
+      <h2>Write your <span class="only-desktop"><br></span> 
+         content<span class="only-desktop"><br></span> 
+         using AI</h2>
+      <img src="images/illustration-ai-content.webp" alt="content">
+    </div>
+
+    <div class="grid-card five">
+      <img src="images/illustration-multiple-platforms.webp" alt="platform">
+      <h2>Manage <span class="only-desktop"><br></span>  multiple<span class="only-desktop"><br></span> accounts and platforms</h2>
+    </div>
+
+    <div class="grid-card six">
+      <h2>Maintaing consistent posting schedule</h2>
+      <img src="images/illustration-consistent-schedule.webp" alt="consistent-schedule">
+    </div>
+
+    <div class="grid-card seven">
+      <h2>>56%</h2>
+      <p>Faster audience growth</p>
+      <img src="images/illustration-audience-growth.webp" alt="audience">
+    </div>
+
+    <div class="grid-card eight">
+      <img src="images/illustration-grow-followers.webp" alt="grow-followers">
+      <h2>Grow followers with non-stop content</h2>
+    </div>
+ </div>
+
+ 
+</body>
+</html>
